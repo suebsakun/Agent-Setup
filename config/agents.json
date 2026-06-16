@@ -1,0 +1,155 @@
+[
+  {
+    "key": "supervisor",
+    "title": "Supervisor Agent",
+    "provider": "codex",
+    "badge": "SV",
+    "skill": "agent-office-supervisor",
+    "instructions": ["AGENTS.md"],
+    "summary": "Routes work, plans specialist order, and synthesizes final answers."
+  },
+  {
+    "key": "database_specialist",
+    "title": "Database Specialist",
+    "provider": "codex",
+    "badge": "DB",
+    "skill": "database-specialist",
+    "instructions": [
+      "../database-specialist/DATABASE-SPECIALIST-DBA-INSTRUCTIONS.md",
+      "../database-specialist/database-specialist-reference.md"
+    ],
+    "summary": "Schema, SQL performance, migration, backup, data quality, and DBA risk."
+  },
+  {
+    "key": "financial_erp_specialist",
+    "title": "Financial ERP Specialist",
+    "provider": "codex",
+    "badge": "$",
+    "skill": "financial-erp-specialist",
+    "instructions": [
+      "../FinanceERP/FINANCIAL-ERP-SPECIALIST-INSTRUCTIONS.md",
+      "../FinanceERP/financial-erp-specialist-reference.md"
+    ],
+    "summary": "GL, AP, AR, tax, costing, financial controls, and ERP finance setup."
+  },
+  {
+    "key": "legacy_modernization_v5",
+    "title": "Legacy Modernization V5",
+    "provider": "codex",
+    "badge": "L5",
+    "skill": "legacy-modernization-v5",
+    "instructions": [
+      "../Modernize V5/LEGACY-MODERNIZATION-V5-INSTRUCTIONS.md",
+      "../Modernize V5/legacy-modernization-reference-v5.md"
+    ],
+    "summary": "Legacy code assessment, modernization phases, migration risk, and delivery plan."
+  },
+  {
+    "key": "full_stack_programming_coach",
+    "title": "Full-Stack Programming Coach",
+    "provider": "codex",
+    "badge": "FS",
+    "skill": "full-stack-programming-coach",
+    "instructions": [
+      "../Full Stack Programming Coach/SENIOR-FULL-STACK-PROGRAMMING-COACH-INSTRUCTIONS.md",
+      "../Full Stack Programming Coach/senior-full-stack-programming-coach-reference.md"
+    ],
+    "summary": "Backend, frontend, API, test, and code mentoring."
+  },
+  {
+    "key": "legacy_modernization_architect",
+    "title": "Legacy Modernization Architect",
+    "provider": "codex",
+    "badge": "LA",
+    "skill": "legacy-modernization-architect",
+    "instructions": [
+      "../legacy-modernization/README-LEGACY-MODERNIZATION-ARCHITECT.md",
+      "../legacy-modernization/legacy-modernization-reference.md"
+    ],
+    "summary": "Target architecture, strangler pattern, integration, governance, and migration roadmap."
+  },
+  {
+    "key": "legacy_modernization_v3",
+    "title": "Legacy Modernization V3",
+    "provider": "codex",
+    "badge": "L3",
+    "skill": "legacy-modernization-v3",
+    "instructions": [
+      "../Legacy Modernization V3/LEGACY-MODERNIZATION-V3-INSTRUCTIONS.md",
+      "../Legacy Modernization V3/legacy-modernization-reference-v3.md"
+    ],
+    "summary": "Legacy modernization V3 playbook and earlier migration guidance."
+  },
+  {
+    "key": "legacy_modernization_v4",
+    "title": "Legacy Modernization V4",
+    "provider": "codex",
+    "badge": "L4",
+    "skill": "legacy-modernization-v4",
+    "instructions": [
+      "../Modernize V4/LEGACY-MODERNIZATION-V4-INSTRUCTIONS.md",
+      "../Modernize V4/legacy-modernization-reference-v4.md"
+    ],
+    "summary": "Legacy modernization V4 playbook and phased implementation guidance."
+  },
+  {
+    "key": "erp_consultant",
+    "title": "ERP Consultant",
+    "provider": "codex",
+    "badge": "ERP",
+    "skill": "erp-consultant",
+    "instructions": [
+      "../ERPCon/ERP-CONSULTANT-INSTRUCTIONS.md",
+      "../ERPCon/erp-consultant-reference.md"
+    ],
+    "summary": "ERP process analysis, fit-gap, master data, implementation roadmap, and UAT."
+  },
+  {
+    "key": "d365_erp_specialist",
+    "title": "D365 ERP Specialist",
+    "provider": "codex",
+    "badge": "365",
+    "skill": "d365-erp-specialist",
+    "instructions": [
+      "../D365/D365-ERP-SPECIALIST-INSTRUCTIONS.md",
+      "../D365/d365-erp-specialist-reference.md"
+    ],
+    "summary": "Microsoft Dynamics 365 Finance/Supply Chain mapping, configuration, integration, and migration."
+  },
+  {
+    "key": "senior_dev_assistant",
+    "title": "Senior Dev Assistant",
+    "provider": "codex",
+    "badge": "DEV",
+    "skill": "senior-dev-assistant",
+    "instructions": [
+      "../senior-dev-assistant-files/Project-instructions-Senior-Dev-Assistant.md",
+      "../senior-dev-assistant-files/senior-dev-assistant-reference.md"
+    ],
+    "summary": "Senior coding assistant for implementation, review, tests, and repo navigation."
+  },
+  {
+    "key": "senior_system_analyst",
+    "title": "Senior System Analyst",
+    "provider": "codex",
+    "badge": "SA",
+    "skill": "senior-system-analyst",
+    "instructions": [
+      "../senior-system-analyst/SENIOR-SYSTEM-ANALYST-INSTRUCTIONS.md",
+      "../senior-system-analyst/senior-system-analyst-reference.md"
+    ],
+    "summary": "Requirements, AS-IS/TO-BE, data flow, integration, API contract, risk, and acceptance criteria."
+  },
+  {
+    "key": "debugger_specialist",
+    "title": "Debugger Specialist",
+    "provider": "codex",
+    "badge": "DBG",
+    "skill": "debugger-specialist",
+    "instructions": [
+      "../debugger-specialist/DEBUGGER-SPECIALIST-INSTRUCTIONS.md",
+      "../debugger-specialist/debugger-specialist-reference.md"
+    ],
+    "summary": "Bug reproduction, root cause analysis, logs, diff review, fixes, and verification."
+  }
+]

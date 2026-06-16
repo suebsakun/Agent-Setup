@@ -1,0 +1,24 @@
+{
+  "name": "agent-office-hub",
+  "version": "0.1.0",
+  "description": "Local multi-agent office for Codex and Claude Code subscription CLIs",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "server": "tsx src/server.ts",
+    "build": "tsc",
+    "smoke": "AGENT_OFFICE_MODE=mock tsx src/cli.ts \"วิเคราะห์ legacy ERP แล้วทำ migration plan ไป D365\"",
+    "extract:agents": "node scripts/extract-agents.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "sharp": "^0.35.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.12",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

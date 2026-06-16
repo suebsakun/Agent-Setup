@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Office Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #eef2f8;
+      color: #111827;
+      overflow: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .stage {
+      position: relative;
+      width: min(100vw, calc(100vh * 1.5));
+      aspect-ratio: 1536 / 1024;
+      overflow: hidden;
+      background: #050608;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, .18);
+    }
+    .reference {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      pointer-events: none;
+    }
+    .taskbar {
+      position: absolute;
+      left: 34%;
+      top: 2.2%;
+      width: 32%;
+      height: 4.7%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1.1%;
+      z-index: 8;
+      padding: .35%;
+      background: rgba(5, 8, 15, .62);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 8px;
+      backdrop-filter: blur(5px);
+    }
+    #task {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(17, 24, 39, .1);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .9);
+      color: #1f2937;
+      padding: 0 2.2%;
+      font-size: clamp(6px, 1.08vw, 13px);
+      outline: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6);
+    }
+    #start {
+      height: 100%;
+      min-width: 36px;
+      border: 0;
+      border-radius: 6px;
+      padding: 0 9px;
+      color: #fff;
+      background: #6b45ff;
+      font-size: clamp(6px, .95vw, 12px);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(50, 20, 130, .25);
+    }
+    #start:disabled { opacity: .62; cursor: wait; }
+    .connection {
+      position: absolute;
+      left: 7.2%;
+      top: 2.1%;
+      z-index: 7;
+      color: rgba(255, 255, 255, .9);
+      font-size: clamp(5px, .82vw, 10px);
+      letter-spacing: .01em;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+    }
+    .hotspot {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      z-index: var(--z, 6);
+      width: clamp(28px, calc(var(--size, 4) * 1vw), 70px);
+      height: clamp(18px, calc(var(--size, 4) * .62vw), 42px);
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
+    }
+    .hotspot::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 66%;
+      height: 54%;
+      border: 2px solid rgba(148, 163, 184, .7);
+      border-radius: 999px;
+      transform: translate(-50%, -50%);
+      opacity: .18;
+      background: rgba(15, 23, 42, .12);
+    }
+    .badge {
+      position: absolute;
+      left: 50%;
+      bottom: 76%;
+      z-index: 3;
+      display: inline-grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 4px;
+      width: max-content;
+      max-width: 136%;
+      padding: 2px 6px;
+      color: #f8fafc;
+      background: rgba(9, 14, 25, .9);
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .22);
+      transform: translateX(-50%);
+    }
+    .dot {
+      width: clamp(4px, .72vw, 8px);
+      height: clamp(4px, .72vw, 8px);
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: clamp(5px, .78vw, 10px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .state {
+      display: block;
+      position: absolute;
+      left: 50%;
+      bottom: -10%;
+      z-index: 3;
+      color: rgba(226, 232, 240, .9);
+      font-size: clamp(4px, .64vw, 8px);
+      font-weight: 600;
+      line-height: 1.1;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .9);
+      transform: translateX(-50%);
+      opacity: 0;
+    }
+    .hotspot.thinking .state,
+    .hotspot.working .state,
+    .hotspot.done .state,
+    .hotspot.error .state { opacity: 1; }
+    .hotspot.thinking::before { opacity: 1; border-color: #f59e0b; animation: pulse 1s infinite; }
+    .hotspot.working::before { opacity: 1; border-color: #3b82f6; animation: pulse .7s infinite; }
+    .hotspot.done::before { opacity: 1; border-color: #22c55e; }
+    .hotspot.error::before { opacity: 1; border-color: #ef4444; }
+    .hotspot.thinking .dot { background: #f59e0b; }
+    .hotspot.working .dot { background: #3b82f6; animation: blink .7s infinite; }
+    .hotspot.done .dot { background: #22c55e; }
+    .hotspot.error .dot { background: #ef4444; }
+    .activity {
+      position: absolute;
+      right: 2.8%;
+      bottom: 4.3%;
+      z-index: 9;
+      width: min(36%, 440px);
+      max-height: 38%;
+      display: none;
+      overflow: auto;
+      padding: 6px;
+      color: #e5e7eb;
+      background: rgba(8, 13, 24, .86);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 5px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+      backdrop-filter: blur(5px);
+    }
+    .activity.active { display: block; }
+    .msg {
+      padding: 6px 7px;
+      margin-bottom: 5px;
+      background: rgba(30, 41, 59, .9);
+      border-left: 3px solid rgba(148, 163, 184, .8);
+      border-radius: 4px;
+      font-size: clamp(6px, .82vw, 11px);
+      line-height: 1.45;
+    }
+    .msg strong { color: #fff; }
+    .msg pre {
+      margin: 3px 0 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font: inherit;
+      color: #dbe3ef;
+    }
+    .plan { border-left-color: #8b5cf6; }
+    .summary { border-left-color: #22c55e; }
+    .error { border-left-color: #ef4444; }
+    @keyframes pulse { 50% { transform: translate(-50%, -50%) scale(1.16); opacity: .42; } }
+    @keyframes blink { 50% { opacity: .38; } }
+    @media (max-aspect-ratio: 1536 / 1024) {
+      .stage {
+        width: 100vw;
+        height: auto;
+      }
+    }
+    @media (max-width: 720px) {
+      body { overflow: auto; align-items: start; }
+      .stage { width: 100vw; margin-top: 0; }
+      .activity {
+        left: 2.8%;
+        right: 2.8%;
+        bottom: 2.8%;
+        width: auto;
+        max-height: 42%;
+      }
+      .taskbar {
+        left: 22%;
+        width: 56%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Agent Office Hub">
+    <img class="reference" src="/assets/roomit_agenthub2.png" alt="Isometric agent office room with characters" />
+    <div id="conn" class="connection">connecting...</div>
+    <div class="taskbar">
+      <input id="task" value="วิเคราะห์ legacy ERP แล้วทำ migration plan ไป D365 พร้อม database risk" />
+      <button id="start">Start</button>
+    </div>
+    <div id="hotspots"></div>
+    <div id="feed" class="activity"></div>
+  </main>
+
+  <script>
+    const feed = document.getElementById("feed");
+    const hotspots = document.getElementById("hotspots");
+    const taskInput = document.getElementById("task");
+    const startBtn = document.getElementById("start");
+    const conn = document.getElementById("conn");
+
+    const positions = {
+      supervisor: [27.1, 73.8, 3.4, 11],
+      database_specialist: [58.5, 25.5, 3.4, 7],
+      financial_erp_specialist: [45.2, 22.6, 3.4, 7],
+      legacy_modernization_v5: [75.4, 39.3, 3.4, 8],
+      full_stack_programming_coach: [36.5, 38.8, 3.4, 8],
+      legacy_modernization_architect: [88.8, 56.0, 3.4, 9],
+      legacy_modernization_v3: [25.2, 20.6, 3.4, 7],
+      legacy_modernization_v4: [63.1, 43.0, 3.4, 8],
+      erp_consultant: [12.0, 34.6, 3.4, 8],
+      d365_erp_specialist: [45.5, 66.1, 3.4, 10],
+      senior_dev_assistant: [25.2, 53.9, 3.4, 10],
+      senior_system_analyst: [67.0, 72.3, 3.4, 10],
+      debugger_specialist: [79.8, 68.0, 3.4, 10]
+    };
+
+    function esc(text) {
+      return String(text).replace(/[&<>]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]));
+    }
+
+    function addMsg(html, cls = "") {
+      feed.classList.add("active");
+      const node = document.createElement("div");
+      node.className = `msg ${cls}`;
+      node.innerHTML = html;
+      feed.prepend(node);
+    }
+
+    function render(agents) {
+      hotspots.innerHTML = agents.map((agent, index) => {
+        const fallbackX = 18 + (index % 5) * 15;
+        const fallbackY = 30 + Math.floor(index / 5) * 18;
+        const [x, y, size = 6.2, z = 6] = positions[agent.key] || [fallbackX, fallbackY, 6.2, 6];
+        return `
+          <div id="agent-${agent.key}" class="hotspot idle" style="--x:${x}%;--y:${y}%;--size:${size};--z:${z}">
+            <div class="badge" title="${esc(agent.title)}">
+              <span class="dot"></span>
+              <span class="title">${esc(agent.badge || agent.title)}</span>
+            </div>
+            <span id="state-${agent.key}" class="state">${esc(agent.provider)}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setStatus(key, status) {
+      const node = document.getElementById(`agent-${key}`);
+      const label = document.getElementById(`state-${key}`);
+      if (node) node.className = `hotspot ${status}`;
+      if (label) label.textContent = status;
+    }
+
+    const ws = new WebSocket(`ws://${location.host}`);
+    ws.onopen = () => { conn.textContent = "connected"; };
+    ws.onclose = () => { conn.textContent = "disconnected"; };
+    ws.onmessage = (raw) => {
+      const event = JSON.parse(raw.data);
+      if (event.type === "roster") render(event.agents);
+      if (event.type === "status") setStatus(event.key, event.status);
+      if (event.type === "plan") addMsg(`<strong>Plan</strong><br>${event.assignments.map((a, i) => `${i + 1}. ${esc(a.role)}: ${esc(a.task)}`).join("<br>")}`, "plan");
+      if (event.type === "output") addMsg(`<strong>${esc(event.title)} (${esc(event.provider)})</strong><pre>${esc(event.output)}</pre>`);
+      if (event.type === "summary") addMsg(`<strong>Supervisor Summary</strong><pre>${esc(event.text)}</pre>`, "summary");
+      if (event.type === "error") addMsg(`<strong>Error ${event.key ? esc(event.key) : ""}</strong><pre>${esc(event.text)}</pre>`, "error");
+      if (event.type === "done") {
+        startBtn.disabled = false;
+        startBtn.textContent = "Start";
+      }
+    };
+
+    function run() {
+      const task = taskInput.value.trim();
+      if (!task || ws.readyState !== WebSocket.OPEN) return;
+      feed.innerHTML = "";
+      feed.classList.remove("active");
+      startBtn.disabled = true;
+      startBtn.textContent = "Run...";
+      ws.send(JSON.stringify({ type: "task", task }));
+    }
+
+    startBtn.addEventListener("click", run);
+    taskInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") run();
+    });
+  </script>
+</body>
+</html>
